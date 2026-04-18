@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRAND X S3 Object Storage</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sidebar overlay -->
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <!-- Slide-out sidebar: config -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span class="logo-icon">⬡</span>
+        <div>
+          <div class="sidebar-title">BRAND X</div>
+          <div class="sidebar-sub">S3 Object Storage</div>
+        </div>
+      </div>
+      <button id="sidebar-close" class="btn-icon-plain" onclick="document.getElementById('hamburger-btn').click()">✕</button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="section-label">CREDENTIALS</div>
+      <div class="form-group">
+        <label for="cfg-access-key">Access Key</label>
+        <input id="cfg-access-key" type="password" placeholder="AKIAIOSFODNN7EXAMPLE" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label for="cfg-secret-key">Secret Key</label>
+        <input id="cfg-secret-key" type="password" placeholder="wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY" autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="section-label">CONNECTION</div>
+      <div class="form-group">
+        <label for="cfg-region">Region</label>
+        <input id="cfg-region" type="text" placeholder="us-east-1" />
+      </div>
+      <div class="form-group">
+        <label for="cfg-endpoint">Custom Endpoint</label>
+        <input id="cfg-endpoint" type="text" placeholder="https://s3.example.com (optional)" />
+      </div>
+    </div>
+
+    <div class="sidebar-actions">
+      <button id="cfg-save-btn" class="btn-primary full-width">💾 Save Configuration</button>
+      <button id="cfg-refresh-btn" class="btn-secondary full-width">🔄 Connect &amp; Refresh</button>
+    </div>
+
+    <div class="sidebar-footer">
+      <span class="version-tag">s3viewer v1.0</span>
+    </div>
+  </aside>
+
+  <!-- Top nav -->
+  <header class="topnav">
+    <button id="hamburger-btn" class="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="brand">
+      <span class="brand-hex">⬡</span>
+      <div class="brand-text">
+        <span class="brand-name">BRAND X</span>
+        <span class="brand-tagline">S3 Object Storage</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div id="loading-bar" class="loading-bar"></div>
+    </div>
+  </header>
+
+  <!-- Error banner -->
+  <div id="error-banner" class="error-banner" style="display:none"></div>
+
+  <!-- Main layout -->
+  <main class="main-layout">
+
+    <!-- Left: Bucket list -->
+    <section class="panel panel-buckets">
+      <div class="panel-title">
+        <span>🪣 Buckets</span>
+      </div>
+      <div id="bucket-list" class="bucket-list">
+        <div class="empty-state">Connect to list buckets</div>
+      </div>
+    </section>
+
+    <!-- Center: Object browser -->
+    <section class="panel panel-objects">
+      <div class="panel-title">
+        <nav id="breadcrumb" class="breadcrumb">
+          <span class="crumb root">/ root</span>
+        </nav>
+      </div>
+
+      <!-- Upload area -->
+      <div id="upload-area" class="upload-area" style="display:none">
+        <div id="upload-drop" class="upload-drop">
+          <span class="upload-icon">☁️</span>
+          <span>Drag &amp; drop or</span>
+          <label class="btn-file">
+            Browse
+            <input id="upload-input" type="file" />
+          </label>
+          <span id="upload-status" class="upload-status"></span>
+        </div>
+        <div class="upload-controls">
+          <progress id="upload-progress" value="0" max="100" style="display:none"></progress>
+          <button id="upload-btn" class="btn-primary">⬆️ Upload</button>
+        </div>
+      </div>
+
+      <!-- Object list header -->
+      <div class="object-header">
+        <span class="obj-icon">⎔</span>
+        <span class="obj-name">Name</span>
+        <span class="obj-size">Size</span>
+        <span class="obj-date">Modified</span>
+        <span class="obj-actions">Actions</span>
+      </div>
+
+      <div id="object-list" class="object-list">
+        <div class="empty-state">Select a bucket to browse objects</div>
+      </div>
+    </section>
+
+    <!-- Right: Metadata panel -->
+    <section class="panel panel-meta">
+      <div class="panel-title">
+        <span>📋 Object Details</span>
+      </div>
+      <div id="meta-panel" class="meta-panel">
+        <div class="meta-placeholder">Click an object to view details</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

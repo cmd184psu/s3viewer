@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "module": "none",
+    "lib": [
+      "ES2017",
+      "DOM"
+    ],
+    "strict": true,
+    "outDir": "./compiled",
+    "rootDir": "./src",
+    "declaration": false,
+    "sourceMap": false,
+    "skipLibCheck": true,
+    "ignoreDeprecations": "6.0"
+  },
+  "include": [
+    "src/types.ts",
+    "src/ui.ts",
+    "src/api.ts",
+    "src/app.ts"
+  ]
+}
